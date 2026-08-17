@@ -1,9 +1,17 @@
-# Verified 2026-08-17, CPython 3.12.13, macOS.
-# Install the plotting package first: pip install -e /path/to/crcpolarcms_pipeline
-crcpolarcms==0.2.0
-streamlit==1.61.1
-matplotlib==3.11.1
-pandas==3.0.5
-numpy==2.5.2
-scikit-learn==1.9.0
-gseapy==1.3.1
+# Streamlit Community Cloud installs this file. Every entry must resolve from PyPI.
+#
+# NOTE: the `crcpolarcms` plotting package is NOT listed here. It is vendored at
+# app/crcpolarcms/ (see app/crcpolarcms/VENDORED.md) because it is not published on
+# PyPI. Streamlit runs `app/app.py`, so `app/` is on sys.path and the vendored package
+# imports directly.
+#
+# Ranges, not hard pins: Cloud may run a different Python than the local dev box, and
+# exact pins from macOS CPython 3.12 will not always have matching wheels there.
+
+streamlit>=1.32
+matplotlib>=3.9
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+gseapy>=1.1
+loguru>=0.7

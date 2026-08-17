@@ -23,6 +23,24 @@ pip install -r requirements.txt
 ./start_streamlit.sh
 ```
 
+A hosted build runs at <https://polarcms.streamlit.app/>.
+
+The plotting package is vendored at `app/crcpolarcms/` (see `app/crcpolarcms/VENDORED.md`)
+so the app installs from this repository alone, with no private or unpublished dependency.
+
+## Running the notebook locally with uv
+
+[uv](https://docs.astral.sh/uv/) handles the environment and the Python version:
+
+```bash
+uv sync                        # create .venv from pyproject.toml
+uv run python fetch_data.py    # download the 4 figshare files here, md5-verified (~191 MB)
+uv run jupyter lab             # open directional_gsea.ipynb
+```
+
+`fetch_data.py` skips any file already present with a matching checksum, so it is safe to
+re-run. Use `--dest DIR` to put the data somewhere else.
+
 The app fetches the four figshare files on first run into `$CRCPOLAR_DATA_DIR`
 (default `~/.cache/crcpolarcms`). No data is stored in this repository.
 

@@ -1,0 +1,26 @@
+# Local setup for the original notebook (directional_gsea.ipynb / directional_gsea.py).
+#
+#   uv sync                       # create .venv and install
+#   uv run python fetch_data.py   # download the four figshare files
+#   uv run jupyter lab            # open directional_gsea.ipynb
+#
+# The Streamlit app under app/ has its own requirements.txt (Streamlit Cloud installs
+# that one). This file is for running the notebook on your own machine.
+
+[project]
+name = "crcpolarcms-notebook"
+version = "0.1.0"
+description = "Local environment for the CRCPolarCMS directional GSEA notebook"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+    "scikit-learn>=1.4",
+    "gseapy>=1.1",
+    "jupyterlab>=4.0",
+    "requests>=2.31",
+]
+
+[tool.uv]
+package = false
