@@ -1,6 +1,9 @@
 # CRCPolarCMS
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://polarcms.streamlit.app/)
 <a href="https://colab.research.google.com/github/cmb-chula/CRCPolarCMS/blob/main/directional_gsea.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+
+**Live app: <https://polarcms.streamlit.app/>** — pick genes or a published term and get the polar densMAP figure in the browser. No install.
 
 Bhukdee D, Nuwongsri P, Israsena N, Sriswasdi S. Improved delineation of colorectal
 cancer molecular subtypes and functional profiles with a 62-gene panel.
@@ -22,8 +25,6 @@ cd app
 pip install -r requirements.txt
 ./start_streamlit.sh
 ```
-
-A hosted build runs at <https://polarcms.streamlit.app/>.
 
 The plotting package is vendored at `app/crcpolarcms/` (see `app/crcpolarcms/VENDORED.md`)
 so the app installs from this repository alone, with no private or unpublished dependency.
