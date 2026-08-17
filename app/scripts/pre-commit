@@ -1,0 +1,31 @@
+#!/bin/bash
+# .git/hooks/pre-commit — fail-closed data + lint
+set -e
+
+if git diff --cached --diff-filter=ACM -U0 | grep -qE '[0-9]{3}_S_[0-9]{4}'; then
+    echo "ERROR: Participant ID pattern (###_S_####) detected. Strip before committing."
+    exit 1
+fi
+
+if git diff --cached --diff-filter=ACM -U0 | \
+   grep -iE '(RID|subject_id|ptid).{0,20}[0-9]{4,5}' | grep -v '^---'; then
+    echo "ERROR: Possible RID/subject_id leakage. Strip identifiers before committing."
+    exit 1
+fi
+
+STAGED_DATA=$(git diff --cached --name-only --diff-filter=ACM | \
+              grep -iE '\.(csv|tsv|pkl|parquet|h5|hdf5|feather|gz|xlsx|xls|sav|sas7bdat|dta)$' || true)
+if [ -n "$STAGED_DATA" ]; then
+    echo "ERROR: Data files staged:"
+    echo "$STAGED_DATA"
+    echo "Move data outside the repo (configured via CRCPOLAR_DATA_DIR)."
+    exit 1
+fi
+
+if command -v ruff >/dev/null 2>&1; then
+    STAGED_PY=$(git diff --cached --name-only --diff-filter=ACM | grep '\.py$' || true)
+    if [ -n "$STAGED_PY" ]; then
+        echo "$STAGED_PY" | xargs ruff check --no-fix
+        echo "$STAGED_PY" | xargs ruff format --check
+    fi
+fi
